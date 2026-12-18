@@ -150,7 +150,7 @@ async function exportCard(btn){
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{alpha:false});
  const readPic=async src=>{const im=new Image();im.src=src;await im.decode();return im};
- const getArt=new URL(i?'./assets/directions.webp':'./assets/sochi.webp',document.baseURI).href;
+ const getArt=new URL('./assets/'+['sochi.webp','hero-istanbul.webp','hero-egypt.webp','hero-japan.webp','hero-phuket.webp'][i],document.baseURI).href;
  const art=await readPic(getArt);
  const logo=await readPic('data:image/svg+xml;charset=utf-8,'+encodeURIComponent($('header .logo svg').outerHTML));
  await document.fonts.load('700 120px Oswald',d.big.toUpperCase());await document.fonts.ready;
@@ -163,7 +163,10 @@ async function exportCard(btn){
  ctx.drawImage(logo,52,32,306,66);
  text('ОТКРЫТКА   /   '+digits(i+1),1028,76,27,520,'white','right',550,4);
  if(!i)ctx.drawImage(art,0,130,w,489);
- else ctx.drawImage(art,((i-1)%2)*art.width/2+2,Math.floor((i-1)/2)*art.height/2+2,art.width/2-4,art.height/2-4,0,130,w,489);
+ else {
+ const cropW=Math.min(art.width,art.height*w/489), cropH=Math.min(art.height,art.width*489/w);
+ ctx.drawImage(art,(art.width-cropW)*.66,(art.height-cropH)*.5,cropW,cropH,0,130,w,489);
+ }
  ctx.save();ctx.translate(51,225);ctx.rotate(-.11);
  const wide=i===2?228:(i?310:241);
  text(d.country.toUpperCase(),wide/2,-19,20,650,ink,'center',wide*.64,4);
